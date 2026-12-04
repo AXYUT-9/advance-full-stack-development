@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\StudentFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -24,5 +25,12 @@ class Student extends Model
         return [
             'date_of_birth' => 'date',
         ];
+    }
+
+    protected function age(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): ?int => $this->date_of_birth?->age,
+        );
     }
 }
