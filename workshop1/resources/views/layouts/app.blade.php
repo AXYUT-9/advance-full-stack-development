@@ -61,8 +61,18 @@
         <div class="nav-inner">
             <a class="brand" href="{{ route('students.index') }}">Training Institute</a>
             <div class="links">
-                <a href="{{ route('students.index') }}">Students</a>
-                <a href="{{ route('courses.index') }}">Courses</a>
+                @auth
+                    <a href="{{ route('students.index') }}">Students</a>
+                    <a href="{{ route('courses.index') }}">Courses</a>
+                    <form method="POST" action="{{ route('logout') }}" style="display:inline;">
+                        @csrf
+                        <button type="submit" class="btn btn-sm" style="padding:10px 14px;">Log Out</button>
+                    </form>
+                @endauth
+                @guest
+                    <a href="{{ route('register') }}">Register</a>
+                    <a href="{{ route('login') }}">Login</a>
+                @endguest
             </div>
         </div>
     </nav>

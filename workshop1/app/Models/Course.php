@@ -11,6 +11,11 @@ class Course extends Model
     /** @use HasFactory<CourseFactory> */
     use HasFactory;
 
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
     protected $fillable = [
         'name',
         'description',
@@ -18,6 +23,7 @@ class Course extends Model
         'fee',
         'difficulty',
         'is_active',
+        'user_id',
     ];
 
     protected function casts(): array
