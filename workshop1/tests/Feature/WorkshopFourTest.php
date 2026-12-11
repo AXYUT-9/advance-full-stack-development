@@ -84,7 +84,9 @@ class WorkshopFourTest extends TestCase
     public function test_courses_and_students_require_authentication(): void
     {
         $this->get('/courses')->assertRedirect(route('login'));
+        $this->get('/courses/search')->assertRedirect(route('login'));
         $this->get('/students')->assertRedirect(route('login'));
+        $this->get('/students/data')->assertRedirect(route('login'));
     }
 
     public function test_user_only_sees_and_manages_owned_courses(): void
@@ -122,7 +124,10 @@ class WorkshopFourTest extends TestCase
         $this->get("/courses/{$course->id}/edit")->assertOk();
         $this->delete("/courses/{$course->id}")->assertRedirect(route('courses.index'));
 
-        $this->get('/students')->assertOk()->assertSee($student->name);
+        $this->get('/students')->assertOk()->assertDontSee($student->name);
+        $this->getJson('/students/data')
+            ->assertOk()
+            ->assertJsonPath('data.0.name', $student->name);
     }
 
     public function test_course_is_assigned_to_authenticated_creator(): void
